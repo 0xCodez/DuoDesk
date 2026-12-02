@@ -140,6 +140,10 @@ class Peer {
     return { state: 'connected', rtt: this.server.current.rttMs, message: '' };
   }
 
+  get authed() {
+    return this.hosting ? !!this.server.current.authed : this.link.authed;
+  }
+
   // Last time anything arrived (kvm.js silence check).
   get lastRx() {
     return this.hosting ? this.server.current.lastRx : this.link.lastRx;
