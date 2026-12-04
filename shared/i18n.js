@@ -49,7 +49,7 @@ function makeT(dict) {
     return null;
   }
   return function t(s) {
-    if (typeof s !== 'string' || !/[A-Za-z]/.test(s)) return s;
+    if (typeof s !== 'string' || s.length > 400 || !/[A-Za-z]/.test(s)) return s; // UI strings are short; long text is content (and keeps the regexes cheap)
     let r = cache.get(s);
     if (r !== undefined) return r;
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
@@ -151,7 +151,7 @@ function initMain() {
   Menu.buildFromTemplate = (tpl) => (isHe() ? (load(), build(tpl.map(trItem))) : build(tpl));
   const show = Notification.prototype.show;
   Notification.prototype.show = function () {
-    if (isHe()) { load(); for (const k of ['title', 'subtitle', 'body']) if (this[k]) this[k] = t(this[k]); }
+    if (isHe() && !this.noi18n) { load(); for (const k of ['title', 'subtitle', 'body']) if (this[k]) this[k] = t(this[k]); }
     return show.call(this);
   };
   const tip = Tray.prototype.setToolTip;

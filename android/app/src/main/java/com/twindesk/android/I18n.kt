@@ -106,7 +106,8 @@ object I18n {
     }
 
     fun tr(s: String): String {
-        if (!he || s.none { it in 'A'..'Z' || it in 'a'..'z' }) return s
+        // UI strings are short; long text is content (and keeps the regexes cheap)
+        if (!he || s.length > 400 || s.none { it in 'A'..'Z' || it in 'a'..'z' }) return s
         cache[s]?.let { return it }
         val lead = s.takeWhile { it.isWhitespace() }
         val trail = s.takeLastWhile { it.isWhitespace() }
