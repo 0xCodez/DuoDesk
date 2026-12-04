@@ -33,4 +33,7 @@ api.phoneCamera = (open, opts) => ipcRenderer.send('phoneCamera', { open, opts }
 // Tip and Feedback (shared/support.js): these answer, so they are invokes (like qrPair), not sends
 for (const [name, ch] of [['supportInfo', 'support:info'], ['supportProfile', 'support:profile'], ['supportTip', 'support:tip'], ['supportFeedback', 'support:feedback'], ['supportPreview', 'support:preview']]) api[name] = (arg) => ipcRenderer.invoke(ch, arg);
 
+api.getLang = () => ipcRenderer.invoke('i18n:get'); // the UI language (shared/i18n.js)
+api.setLang = (lang) => ipcRenderer.invoke('i18n:set', lang);
+
 contextBridge.exposeInMainWorld('macshare', api);

@@ -66,7 +66,7 @@ class ShareActivity : Activity() {
         finish()
     }
 
-    private fun toast(t: String) = Toast.makeText(applicationContext, t, Toast.LENGTH_SHORT).show()
+    private fun toast(t: String) = Toast.makeText(applicationContext, tr(t), Toast.LENGTH_SHORT).show()
 }
 
 class ClipActivity : Activity() {
@@ -89,7 +89,7 @@ class ClipActivity : Activity() {
             core.clip.sendText(text) -> "Clipboard sent to $name"
             else -> "Couldn’t send the clipboard"
         }
-        Toast.makeText(applicationContext, msg, Toast.LENGTH_SHORT).show()
+        Toast.makeText(applicationContext, tr(msg), Toast.LENGTH_SHORT).show()
         finish()
     }
 }
@@ -108,7 +108,7 @@ class RezumeActivity : Activity() {
         finish()
     }
 
-    private fun toast(t: String) = Toast.makeText(applicationContext, t, Toast.LENGTH_SHORT).show()
+    private fun toast(t: String) = Toast.makeText(applicationContext, tr(t), Toast.LENGTH_SHORT).show()
 }
 
 // The home screen shortcut "Wireless debugging": on at once if the Mac granted it, else the setting.
@@ -118,7 +118,7 @@ class AdbActivity : Activity() {
         val core = Core.get(this)
         if (core.adb.enable(true, byPerson = true)) {
             core.adb.sendState()
-            Toast.makeText(applicationContext, "Wireless debugging is on", Toast.LENGTH_SHORT).show()
+            Toast.makeText(applicationContext, tr("Wireless debugging is on"), Toast.LENGTH_SHORT).show()
         } else core.adb.openSettings()
         finish()
     }

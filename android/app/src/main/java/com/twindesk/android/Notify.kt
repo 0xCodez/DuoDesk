@@ -88,8 +88,8 @@ object Notify {
         runCatching {
             nm(ctx).notify(ID_SCREEN, nb(ctx, CH_SCREEN)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("$name is sharing its screen")
-                .setContentText("Tap to see it here")
+                .setContentTitle(tr("$name is sharing its screen"))
+                .setContentText(tr("Tap to see it here"))
                 .setContentIntent(open)
                 .setAutoCancel(true)
                 .build())
@@ -107,17 +107,17 @@ object Notify {
             .setShowWhen(false)
         when {
             h != null -> {
-                b.setContentTitle("Connected to ${h.name}")
-                b.setContentText(core.files.activeLine() ?: "Files, clipboard and notifications are shared")
+                b.setContentTitle(tr("Connected to ${h.name}"))
+                b.setContentText(tr(core.files.activeLine() ?: "Files, clipboard and notifications are shared"))
                 // Three buttons at most: wireless debugging being off has its own notification (adbOff).
                 b.addAction(Notification.Action.Builder(null, "Send clipboard", action(ctx, ActionReceiver.SEND_CLIP, 11)).build())
                 b.addAction(Notification.Action.Builder(null, "Disconnect", action(ctx, ActionReceiver.DISCONNECT, 12)).build())
             }
-            core.link.state == "connecting" -> b.setContentTitle("Connecting to ${core.link.host?.name ?: "your computer"}…")
+            core.link.state == "connecting" -> b.setContentTitle(tr("Connecting to ${core.link.host?.name ?: "your computer"}…"))
             else -> {
-                b.setContentTitle("Ready for your computer")
+                b.setContentTitle(tr("Ready for your computer"))
                 val near = core.hosts().firstOrNull { core.isNear(it.id) }
-                b.setContentText(if (near != null) "${near.name} is nearby" else "Open DuoDesk on your computer to connect")
+                b.setContentText(tr(if (near != null) "${near.name} is nearby" else "Open DuoDesk on your computer to connect"))
                 if (near != null) b.addAction(Notification.Action.Builder(null, "Connect to ${near.name}", action(ctx, ActionReceiver.CONNECT, 13, near.id)).build())
             }
         }
@@ -130,8 +130,8 @@ object Notify {
             ID_INVITE,
             nb(ctx, CH_INVITE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("$name wants to pair")
-                .setContentText("Open DuoDesk to compare the code")
+                .setContentTitle(tr("$name wants to pair"))
+                .setContentText(tr("Open DuoDesk to compare the code"))
                 .setContentIntent(openApp(ctx))
                 .setAutoCancel(true)
                 .build(),
@@ -150,8 +150,8 @@ object Notify {
         runCatching {
             nm(ctx).notify(ID_HOTSPOT, nb(ctx, CH_INVITE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Switch on the hotspot for $name")
-                .setContentText("$name isn’t on this phone’s network. Tap to open the hotspot, then type its name and password on $name.")
+                .setContentTitle(tr("Switch on the hotspot for $name"))
+                .setContentText(tr("$name isn’t on this phone’s network. Tap to open the hotspot, then type its name and password on $name."))
                 .setStyle(Notification.BigTextStyle().bigText("$name isn’t on this phone’s network. Tap to open the hotspot, then type its name and password on $name."))
                 .setContentIntent(open)
                 .setAutoCancel(true)
@@ -170,8 +170,8 @@ object Notify {
         runCatching {
             nm(ctx).notify(ID_WIFI, nb(ctx, CH_INVITE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Switch on Wi-Fi for $name")
-                .setContentText(text)
+                .setContentTitle(tr("Switch on Wi-Fi for $name"))
+                .setContentText(tr(text))
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setContentIntent(open)
                 .setAutoCancel(true)
@@ -194,8 +194,8 @@ object Notify {
         runCatching {
             nm(ctx).notify(ID_INPUT, nb(ctx, CH_INVITE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Let $name control this phone")
-                .setContentText(text)
+                .setContentTitle(tr("Let $name control this phone"))
+                .setContentText(tr(text))
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setContentIntent(open)
                 .setAutoCancel(true)
@@ -213,8 +213,8 @@ object Notify {
         runCatching {
             nm(ctx).notify(ID_SOUND, nb(ctx, CH_INVITE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Play this phone’s sound on $name")
-                .setContentText(text)
+                .setContentTitle(tr("Play this phone’s sound on $name"))
+                .setContentText(tr(text))
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setContentIntent(start)
                 .addAction(Notification.Action.Builder(null, "Start", start).build())
@@ -228,7 +228,7 @@ object Notify {
     // While it plays there (SoundService's own notification): Stop ends it.
     fun soundOn(ctx: Context, name: String): Notification = nb(ctx, CH_LINK)
         .setSmallIcon(R.drawable.ic_stat)
-        .setContentTitle("This phone’s sound plays on $name")
+        .setContentTitle(tr("This phone’s sound plays on $name"))
         .setContentIntent(openApp(ctx))
         .setOngoing(true)
         .addAction(Notification.Action.Builder(null, "Stop", action(ctx, ActionReceiver.SOUND_STOP, 13)).build())
@@ -246,8 +246,8 @@ object Notify {
             })
             nm(ctx).notify(ID_HUB_ASK, nb(ctx, CH_ASK)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Allow ${Hub.label(what)} for $name")
-                .setContentText(text)
+                .setContentTitle(tr("Allow ${Hub.label(what)} for $name"))
+                .setContentText(tr(text))
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setContentIntent(open)
                 .setAutoCancel(true)
@@ -267,8 +267,8 @@ object Notify {
             ID_UPDATE,
             nb(ctx, CH_UPDATES)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("DuoDesk $latest is available")
-                .setContentText("You have $current. Tap to download the new version.")
+                .setContentTitle(tr("DuoDesk $latest is available"))
+                .setContentText(tr("You have $current. Tap to download the new version."))
                 .setContentIntent(open)
                 .setAutoCancel(true)
                 .build(),
@@ -285,8 +285,8 @@ object Notify {
             ID_ADB,
             nb(ctx, CH_INVITE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Wireless debugging is off")
-                .setContentText("$computer needs it for this screen, its mouse and keyboard here, and sound. Tap, then turn on USB debugging and Wireless debugging (both).")
+                .setContentTitle(tr("Wireless debugging is off"))
+                .setContentText(tr("$computer needs it for this screen, its mouse and keyboard here, and sound. Tap, then turn on USB debugging and Wireless debugging (both)."))
                 .setStyle(Notification.BigTextStyle().bigText("$computer needs it for this screen, its mouse and keyboard here, and sound. Tap, then turn on USB debugging and Wireless debugging (both)."))
                 .setContentIntent(open)
                 .setOnlyAlertOnce(true)
@@ -309,8 +309,8 @@ object Notify {
             ID_PAIR,
             nb(ctx, CH_INVITE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Type the pairing code here")
-                .setContentText("Settings shows a 6-digit code. Type it here to pair with $computer.")
+                .setContentTitle(tr("Type the pairing code here"))
+                .setContentText(tr("Settings shows a 6-digit code. Type it here to pair with $computer."))
                 .setStyle(Notification.BigTextStyle().bigText("Settings shows a 6-digit code under “Pair with device”. Tap Enter code, type it, and send. $computer does the rest."))
                 .setOnlyAlertOnce(false)
                 .addAction(Notification.Action.Builder(null, "Enter code", pi).addRemoteInput(input).build())
@@ -321,8 +321,8 @@ object Notify {
     fun pairResult(ctx: Context, title: String, text: String, again: Boolean, progress: Boolean = false) {
         val b = nb(ctx, CH_INVITE)
             .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle(title)
-            .setContentText(text)
+            .setContentTitle(tr(title))
+            .setContentText(tr(text))
             .setOnlyAlertOnce(true)
             .setAutoCancel(!progress)
         if (progress) b.setProgress(0, 0, true).setOngoing(true)
@@ -343,8 +343,8 @@ object Notify {
         val b = nb(ctx, CH_FILES)
             .setSmallIcon(if (up) (if (progress != null) android.R.drawable.stat_sys_upload else android.R.drawable.stat_sys_upload_done)
                 else if (progress != null) android.R.drawable.stat_sys_download else android.R.drawable.stat_sys_download_done)
-            .setContentTitle(title)
-            .setContentText(text)
+            .setContentTitle(tr(title))
+            .setContentText(tr(text))
             .setOnlyAlertOnce(true)
             .setOngoing(progress != null)
             .setAutoCancel(progress == null)
@@ -361,8 +361,8 @@ object Notify {
             ID_FCLIP,
             nb(ctx, CH_CLIP)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Copied on $from")
-                .setContentText(what)
+                .setContentTitle(tr("Copied on $from"))
+                .setContentText(tr(what))
                 .setContentIntent(openApp(ctx))
                 .setTimeoutAfter(10 * 60 * 1000L)
                 .addAction(Notification.Action.Builder(null, "Copy to clipboard", action(ctx, ActionReceiver.FCLIP_COPY, 21, id)).build())
@@ -375,8 +375,8 @@ object Notify {
     fun fclipReady(ctx: Context, title: String, text: String, share: Intent?) {
         val b = nb(ctx, CH_CLIP)
             .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle(title)
-            .setContentText(text)
+            .setContentTitle(tr(title))
+            .setContentText(tr(text))
             .setOnlyAlertOnce(true)
             .setTimeoutAfter(5 * 60 * 1000L)
             .setAutoCancel(true)
@@ -393,7 +393,7 @@ object Notify {
             ID_FCLIP,
             nb(ctx, CH_CLIP)
                 .setSmallIcon(android.R.drawable.stat_sys_download)
-                .setContentTitle(title)
+                .setContentTitle(tr(title))
                 .setOnlyAlertOnce(true)
                 .setOngoing(true)
                 .setProgress(100, progress, progress < 0)
@@ -411,8 +411,8 @@ object Notify {
                 .setSmallIcon(R.drawable.ic_stat)
                 .setLargeIcon(icon)
                 .setSubText("$app · $computer")
-                .setContentTitle(title.ifEmpty { app })
-                .setContentText(body)
+                .setContentTitle(tr(title.ifEmpty { app }))
+                .setContentText(tr(body))
                 .setStyle(Notification.BigTextStyle().bigText(body))
                 .setAutoCancel(true)
                 .build(),
@@ -441,8 +441,8 @@ object Notify {
         val what = if (o.kind == "web") (Uri.parse(o.url).host ?: o.url) else o.name
         n.notify(ID_REZUME, nb(ctx, if (loud) CH_REZUME_SENT else CH_REZUME)
             .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle("Continue from $computer")
-            .setContentText(o.title + if (what != o.title) " · $what" else "")
+            .setContentTitle(tr("Continue from $computer"))
+            .setContentText(tr(o.title + if (what != o.title) " · $what" else ""))
             .setSubText(o.appName.ifEmpty { null })
             .setContentIntent(tap)
             .setOngoing(true)
@@ -459,8 +459,8 @@ object Notify {
     fun rezumeReady(ctx: Context, name: String, view: Intent) {
         nm(ctx).notify(ID_REZUME_READY, nb(ctx, CH_FILES)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
-            .setContentTitle(name)
-            .setContentText("From your computer. Tap to open.")
+            .setContentTitle(tr(name))
+            .setContentText(tr("From your computer. Tap to open."))
             .setContentIntent(PendingIntent.getActivity(ctx, ID_REZUME_READY, view, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
             .setAutoCancel(true)
             .build())

@@ -36,6 +36,10 @@ UI.tab({
     helperRow.querySelector('.controls').append(helperVal);
     const deviceName = el('span', { class: 'value' });
     const deviceRow = UI.row('Computer name', 'How other computers see this one', [deviceName]);
+    // The UI language (shared/i18n.js): choosing one restarts DuoDesk.
+    const lang = UI.segmented([{ value: 'auto', label: 'Automatic' }, { value: 'en', label: 'English' }, { value: 'he', label: 'עברית' }], (v) => api.setLang(v));
+    api.getLang().then((l) => lang.set(l.lang));
+    const langRow = UI.row('Language', 'DuoDesk restarts in the language you choose', [lang.el]);
     const loginSw = UI.switch((v) => api.setApp({ openAtLogin: v }), { label: 'Open at login' });
     const awakeSw = UI.switch((v) => api.setApp({ keepAwake: v }), { label: 'Keep the display awake' });
     const hudSw = UI.switch((v) => api.setApp({ hud: v }), { label: 'Show a popup when switching' });
@@ -83,6 +87,7 @@ UI.tab({
         ...perms.map((x) => x.row),
         UI.row('Changed a permission?', 'Restart to apply it', [UI.button('Restart', () => api.relaunch(), 'small')]),
       ]),
+      UI.card('Language', [langRow]),
       UI.card('This computer', [deviceRow, helperRow]),
     );
 

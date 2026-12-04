@@ -50,6 +50,10 @@ UI.tab({
     const media = UI.mediaControlsRow(); // a phone's media controls on the Phone page (shared/ui-nowplaying.js)
     const deviceName = el('span', { class: 'value' });
     const deviceRow = UI.row('Computer name', 'How other computers see this one', [deviceName]);
+    // The UI language (shared/i18n.js): choosing one restarts DuoDesk.
+    const lang = UI.segmented([{ value: 'auto', label: 'Automatic' }, { value: 'en', label: 'English' }, { value: 'he', label: 'עברית' }], (v) => api.setLang(v));
+    api.getLang().then((l) => lang.set(l.lang));
+    const langRow = UI.row('Language', 'DuoDesk restarts in the language you choose', [lang.el]);
 
     // Appearance: the phone's wallpaper behind it here (settings.phone.wallpaper, was on the Phone page).
     const wallSw = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: 'Show the phone’s wallpaper' });
@@ -77,6 +81,7 @@ UI.tab({
       UI.card('Overview', partRows),
       UI.card('Network and Bluetooth', [bleRow, blePcRow, bleWifiRow, wakeRow, sendToRow]),
       UI.card('Permissions', [fwRow, btRow, locRow]),
+      UI.card('Language', [langRow]),
       UI.card('This computer', [deviceRow, helperRow, vddRow]),
     );
 
