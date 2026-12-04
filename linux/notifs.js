@@ -185,6 +185,7 @@ class Notifs {
     n.on('close', drop);
     n.on('click', () => this.onClick && this.onClick({ app: str(m.app, 200), appName }));
     setTimeout(drop, 60000);
+    n.noi18n = true; // the phone's own text: never translated (shared/i18n.js)
     n.show();
     this.shown++;
     this.onChange();

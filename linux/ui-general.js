@@ -37,6 +37,10 @@ UI.tab({
     const helperRow = UI.row('Mouse and keyboard helper', '', [helperPill]);
     const deviceName = el('span', { class: 'value' });
     const deviceRow = UI.row('Computer name', 'How other computers see this one', [deviceName]);
+    // The UI language (shared/i18n.js): choosing one restarts DuoDesk.
+    const lang = UI.segmented([{ value: 'auto', label: 'Automatic' }, { value: 'en', label: 'English' }, { value: 'he', label: 'עברית' }], (v) => api.setLang(v));
+    api.getLang().then((l) => lang.set(l.lang));
+    const langRow = UI.row('Language', 'DuoDesk restarts in the language you choose', [lang.el]);
     // Bluetooth when not on the same network: with phones (on unless switched off), with computers (off unless switched on).
     const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: 'Bluetooth with phones' });
     const bleRow = UI.row('Bluetooth with phones', '', [bleSw]);
@@ -81,6 +85,7 @@ UI.tab({
       UI.card('Overview', partRows),
       UI.card('Network and Bluetooth', [bleRow, blePcRow, bleWifiRow, wakeRow, keepRow]),
       UI.card('Permissions', [fwRow, btRow, steadyRow]),
+      UI.card('Language', [langRow]),
       UI.card('This computer', [deviceRow, sessRow, inRow, helperRow]),
       UI.card('Quit', [
         UI.row('Quit DuoDesk', 'Stops sharing until you open it again', [UI.button('Quit', () => api.quit(), 'small')]),

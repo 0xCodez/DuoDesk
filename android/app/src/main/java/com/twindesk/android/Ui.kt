@@ -37,7 +37,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -141,7 +140,10 @@ fun Theme(content: @Composable () -> Unit) {
         surfaceBright = Color(0xFF1A1A1E), surfaceDim = p.content, surfaceContainerLowest = p.content, surfaceContainerLow = p.sidebar,
         surfaceContainer = p.surface, surfaceContainerHigh = p.surface, surfaceContainerHighest = Color(0xFF1A1A1E),
     )
-    CompositionLocalProvider(LocalPalette provides p) {
+    I18n.init(androidx.compose.ui.platform.LocalContext.current)
+    // Hebrew: right to left even when the device's language is another
+    val dir = if (I18n.he) androidx.compose.ui.unit.LayoutDirection.Rtl else androidx.compose.ui.platform.LocalLayoutDirection.current
+    CompositionLocalProvider(LocalPalette provides p, androidx.compose.ui.platform.LocalLayoutDirection provides dir) {
         MaterialTheme(colorScheme = scheme, shapes = AuroraShapes, typography = AuroraType) {
             CompositionLocalProvider(LocalContentColor provides p.text, content = content)
         }

@@ -61,6 +61,8 @@ contextBridge.exposeInMainWorld('macshare', {
   clearHistory: call('clearHistory'),
   setTab: call('setTab'),
   setMulti: call('setMulti'),
+  getLang: call('i18n:get'), // the UI language (shared/i18n.js)
+  setLang: call('i18n:set'),
   setAudio: call('setAudio'),
   setTerminal: call('setTerminal'),
   openTerminal: call('openTerminal'),

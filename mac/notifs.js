@@ -128,6 +128,7 @@ class Notifs extends EventEmitter {
     n.on('close', drop);
     n.on('click', () => this.emit('click', { app: str(m.app, 200), appName }));
     setTimeout(drop, 60000);
+    n.noi18n = true; // the phone's own text: never translated (shared/i18n.js)
     n.show();
     this.shown++;
     this.emit('change');

@@ -210,7 +210,7 @@
 #page-general .page-body { counter-reset: pg-sec; }
 #page-general .page-body > .card-wrap { counter-increment: pg-sec; }
 #page-general .page-body > .card-wrap > .card-title > span:first-child::before {
-  content: counter(pg-sec, decimal-leading-zero); margin-right: 12px; font-family: var(--mono, monospace); color: var(--pg-w25); letter-spacing: 0.04em;
+  content: counter(pg-sec, decimal-leading-zero); margin-inline-end: 12px; font-family: var(--mono, monospace); color: var(--pg-w25); letter-spacing: 0.04em;
 }
 .pg-ovmap { display: flex; align-items: center; gap: 16px; margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--pg-w05); }
 .pg-ovmap-frame {

@@ -367,6 +367,7 @@ class Core private constructor(val ctx: Context) : Link.Events {
     companion object {
         @Volatile private var instance: Core? = null
         fun get(ctx: Context): Core = instance ?: synchronized(this) {
+            I18n.init(ctx) // the UI language, before any notification
             instance ?: Core(ctx.applicationContext).also { instance = it; it.start() }
         }
 

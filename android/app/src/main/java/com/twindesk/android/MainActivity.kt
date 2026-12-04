@@ -54,7 +54,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -635,14 +634,14 @@ fun scanQr(ctx: android.content.Context) {
         val opts = com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions.Builder()
             .setBarcodeFormats(com.google.mlkit.vision.barcode.common.Barcode.FORMAT_QR_CODE).build()
         com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(ctx, opts).startScan()
-            .addOnSuccessListener { b -> if (!QrActivity.open(ctx, b.rawValue.orEmpty())) android.widget.Toast.makeText(ctx, "That isn’t a DuoDesk pairing code", android.widget.Toast.LENGTH_SHORT).show() }
+            .addOnSuccessListener { b -> if (!QrActivity.open(ctx, b.rawValue.orEmpty())) android.widget.Toast.makeText(ctx, tr("That isn’t a DuoDesk pairing code"), android.widget.Toast.LENGTH_SHORT).show() }
             .addOnFailureListener { openCamera(ctx) }
     }.isSuccess
     if (!ok) openCamera(ctx)
 }
 
 private fun openCamera(ctx: android.content.Context) {
-    android.widget.Toast.makeText(ctx, "Scan it with the camera app: it opens DuoDesk", android.widget.Toast.LENGTH_LONG).show()
+    android.widget.Toast.makeText(ctx, tr("Scan it with the camera app: it opens DuoDesk"), android.widget.Toast.LENGTH_LONG).show()
     runCatching { ctx.startActivity(Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
@@ -1435,6 +1434,14 @@ private fun GeneralPage(core: Core, v: Int) {
     val name = them(core)
     var dev by remember { mutableStateOf(core.store.deviceName) }
     PageHead("General", "")
+    // The UI language (I18n.kt): choosing one recreates the screen.
+    MacCard("Language") {
+        MacRow("Language", "The app switches to the language you choose", true) {
+            for ((value, label) in listOf("auto" to "Automatic", "en" to "English", "he" to "עברית")) {
+                if (I18n.lang == value) Primary(label) {} else Secondary(label) { I18n.set(ctx, value); (ctx as? android.app.Activity)?.recreate() }
+            }
+        }
+    }
     MacCard("This device") {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Name", color = pal.text, fontSize = 15.sp)

@@ -33,4 +33,7 @@ api.setReZume = api.setRezume; // the shared ReZume page (shared/ui-rezume.js) s
 // The one action with two arguments (Camera › Start and Window: {facing, show}): sent as one.
 api.phoneCamera = (open, opts) => ipcRenderer.send('phoneCamera', { open, opts });
 
+api.getLang = () => ipcRenderer.invoke('i18n:get'); // the UI language (shared/i18n.js)
+api.setLang = (lang) => ipcRenderer.invoke('i18n:set', lang);
+
 contextBridge.exposeInMainWorld('macshare', api);

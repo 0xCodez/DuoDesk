@@ -198,6 +198,7 @@ class Notifs {
     n.on('click', () => this.onClick && this.onClick({ app: str(m.app, 200), appName, originId: r.msg.o }));
     const timer = setTimeout(drop, 60000);
     if (timer && timer.unref) timer.unref();
+    n.noi18n = true; // the phone's own text: never translated (shared/i18n.js)
     n.show();
     this.shown++;
     this.onChange();
