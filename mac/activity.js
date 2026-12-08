@@ -80,7 +80,9 @@ function create({ cfg }) {
       const p = paths.get(app);
       if (!p) return '';
       const { app: eApp } = require('electron');
-      const img = await eApp.getFileIcon(p, { size: 'large' });
+      // 'large' is not supported on macOS: Chromium's IconLoader::ReadIcon() hits NOTREACHED() and
+      // takes the whole main process down (SIGTRAP). 'normal' is 32x32 (64x64 on Retina).
+      const img = await eApp.getFileIcon(p, { size: 'normal' });
       return img && !img.isEmpty() ? img.resize({ width: 64, height: 64 }).toDataURL() : '';
     },
     stop() {},
